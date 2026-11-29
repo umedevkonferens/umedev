@@ -1,20 +1,9 @@
 // Exporterat från meetup.com/umedev 2026-11-29. Genererad fil – historiska träffar.
-export interface HistoricEvent {
-  id: string;
-  title: string;
-  start: string;
-  end: string;
-  venue: { name: string; address: string; city: string } | null;
-  online: boolean;
-  attendees: number;
-  hosts: string[];
-  description: string;
-  photos: { src: string; caption: string }[];
-}
+import { HistoricEvent } from './historicEventTypes';
 
 export const groupPhoto = '/historik/527476311.jpeg';
 
-export const historicEvents: HistoricEvent[] = [
+export const meetupEvents: HistoricEvent[] = [
   {
     "id": "316366538",
     "title": "Frukostseminarium med Joakim Sundén: Discover Weekly (Spotify)",

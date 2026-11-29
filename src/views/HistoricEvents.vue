@@ -9,7 +9,7 @@
           <a href="https://groups.google.com/g/umejug" target="_blank" rel="noopener noreferrer">Google Group</a>.<br>
           Från 2011 till 2016 bloggade vi varje träff på
           <a href="http://umejug.blogspot.se" target="_blank" rel="noopener noreferrer">umejug.blogspot.se</a>.<br>
-          Från 2015 till 2026 har Umedev arrangerat {{ events.length }} kvällsträffar,
+          Från 2015 till 2026 har Umedev arrangerat {{ meetupEventCount }} kvällsträffar,
           frukostseminarier och workshops i Umeå via Meetup. Nedan finns dessa
           träffar samlade.
         </p>
@@ -23,13 +23,9 @@
             class="event-card"
           >
             <div class="event-text">
-              <div class="event-date">{{ formatDate(event.start) }}</div>
+              <div class="event-date">{{ formatDate(event.start, event.datePrecision) }}</div>
               <div class="event-title">{{ event.title }}</div>
-              <div class="event-meta">
-                <span v-if="event.venue">{{ event.venue.name }}</span>
-                <span v-else-if="event.online">Online</span>
-                · {{ event.attendees }} deltagare
-              </div>
+              <div class="event-meta" v-if="meta(event)">{{ meta(event) }}</div>
             </div>
             <img
               v-if="event.photos.length"
@@ -48,7 +44,8 @@
 <script lang="ts">
 import Vue from 'vue';
 import HeaderWithPepper from '../components/HeaderWithPepper.vue';
-import { historicEvents, groupPhoto, HistoricEvent } from '../data/meetupHistory';
+import { historicEvents, groupPhoto, meetupEventCount } from '../data/historicEvents';
+import { HistoricEvent } from '../data/historicEventTypes';
 import { formatDate, yearOf } from '../helpers/historicDates';
 
 const UMEJUG_LAST_YEAR = '2023';
@@ -56,7 +53,7 @@ const UMEJUG_LAST_YEAR = '2023';
 export default Vue.extend({
   name: 'HistoricEvents',
   components: { HeaderWithPepper },
-  data: () => ({ events: historicEvents, groupPhoto }),
+  data: () => ({ events: historicEvents, groupPhoto, meetupEventCount }),
   computed: {
     byYear(): { year: string; events: HistoricEvent[] }[] {
       const groups: { year: string; events: HistoricEvent[] }[] = [];
@@ -77,7 +74,14 @@ export default Vue.extend({
       return group && group.year;
     },
   },
-  methods: { formatDate },
+  methods: {
+    formatDate,
+    meta(event: HistoricEvent): string {
+      const place = event.venue ? event.venue.name : event.online ? 'Online' : '';
+      const attendees = event.attendees !== null ? `${event.attendees} deltagare` : '';
+      return [place, attendees].filter(Boolean).join(' · ');
+    },
+  },
 });
 </script>
 

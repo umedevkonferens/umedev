@@ -8,25 +8,40 @@
           <p>Det finns ingen historisk träff med det här id:t.</p>
         </div>
         <article v-else>
-          <div class="event-date">{{ formatDate(event.start) }}</div>
+          <div class="event-date">{{ formatDate(event.start, event.datePrecision) }}</div>
           <h1>{{ event.title }}</h1>
 
           <dl class="facts">
-            <dt>Värd</dt>
-            <dd>{{ event.hosts.join(', ') || '–' }}</dd>
+            <template v-if="event.hosts.length">
+              <dt>Värd</dt>
+              <dd>{{ event.hosts.join(', ') }}</dd>
+            </template>
             <dt>Tid</dt>
-            <dd>{{ formatDate(event.start) }}, {{ formatTime(event.start) }}–{{ formatTime(event.end) }}</dd>
-            <dt>Plats</dt>
-            <dd v-if="event.venue">
-              {{ event.venue.name }}<span v-if="address">, {{ address }}</span>
-            </dd>
-            <dd v-else>{{ event.online ? 'Online' : '–' }}</dd>
-            <dt>Deltagare</dt>
-            <dd>{{ event.attendees }}</dd>
+            <dd>{{ when }}</dd>
+            <template v-if="event.venue || event.online">
+              <dt>Plats</dt>
+              <dd v-if="event.venue">
+                {{ event.venue.name }}<span v-if="address">, {{ address }}</span>
+              </dd>
+              <dd v-else>Online</dd>
+            </template>
+            <template v-if="event.attendees !== null">
+              <dt>Deltagare</dt>
+              <dd>{{ event.attendees }}</dd>
+            </template>
           </dl>
 
           <h2>Detaljer</h2>
           <div class="description" v-html="descriptionHtml"></div>
+
+          <template v-if="event.blogPosts && event.blogPosts.length">
+            <h2>På UmeJUG-bloggen</h2>
+            <ul class="blog-posts">
+              <li v-for="post in event.blogPosts" :key="post.url">
+                <a :href="post.url" target="_blank" rel="noopener noreferrer">{{ post.title }}</a>
+              </li>
+            </ul>
+          </template>
 
           <template v-if="event.photos.length">
             <h2>Bilder</h2>
@@ -47,8 +62,9 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import { historicEvents, HistoricEvent } from '../data/meetupHistory';
-import { formatDate, formatTime } from '../helpers/historicDates';
+import { historicEvents } from '../data/historicEvents';
+import { HistoricEvent } from '../data/historicEventTypes';
+import { formatDate, formatTime, hasTime } from '../helpers/historicDates';
 import { renderMarkdown } from '../helpers/simpleMarkdown';
 
 export default Vue.extend({
@@ -63,6 +79,14 @@ export default Vue.extend({
       // Meetup lägger ibland platsnamnet först i adressen – undvik dubbletter.
       const address = v.address.startsWith(v.name + ',') ? v.address.slice(v.name.length + 1).trim() : v.address;
       return [address, v.city].filter((s) => s && s !== v.name).join(', ');
+    },
+    when(): string {
+      const e = this.event;
+      if (!e) return '';
+      const date = formatDate(e.start, e.datePrecision);
+      if (!hasTime(e.start)) return date;
+      const end = e.end && hasTime(e.end) ? `–${formatTime(e.end)}` : '';
+      return `${date}, ${formatTime(e.start)}${end}`;
     },
     descriptionHtml(): string {
       return this.event ? renderMarkdown(this.event.description) : '';
