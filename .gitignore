@@ -21,3 +21,6 @@ yarn-error.log*
 *.sw?
 package-lock.json
 .firebase/hosting.ZGlzdA.cache
+
+# Export scripts for historiska träffar (data/ contains personal data from Meetup)
+/_historik-script/

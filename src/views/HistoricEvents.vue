@@ -9,9 +9,9 @@
           <a href="https://groups.google.com/g/umejug" target="_blank" rel="noopener noreferrer">Google Group</a>.<br>
           Från 2011 till 2016 bloggade vi varje träff på
           <a href="http://umejug.blogspot.se" target="_blank" rel="noopener noreferrer">umejug.blogspot.se</a>.<br>
-          Från 2015 till 2026 har Umedev arrangerat {{ meetupEventCount }} kvällsträffar,
-          frukostseminarier och workshops i Umeå via Meetup. Nedan finns dessa
-          träffar samlade.
+          Från 2015 till 2026 har UmeJUG och sedan Umedev Community arrangerat {{ meetupEventCount }} träffar via Meetup.<br>
+          Totalt har det blivit {{ events.length }} kvällsträffar, lunchträffar, frukostseminarier och heldagsworkshops sedan 2009 – nedan finns
+          alla samlade:
         </p>
         <section v-for="group in byYear" :key="group.year">
           <h2 v-if="group.year === firstUmeJugYear" class="era">UmeJUG</h2>
