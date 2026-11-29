@@ -18,4 +18,6 @@ export interface HistoricEvent {
   description: string;
   photos: { src: string; caption: string }[];
   blogPosts?: BlogPost[];
+  // Trådar i e-postlistan groups.google.com/g/umejug.
+  groupThreads?: BlogPost[];
 }

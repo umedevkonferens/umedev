@@ -43,6 +43,15 @@
             </ul>
           </template>
 
+          <template v-if="event.groupThreads && event.groupThreads.length">
+            <h2>I UmeJUG:s e-postlista</h2>
+            <ul class="blog-posts">
+              <li v-for="thread in event.groupThreads" :key="thread.url">
+                <a :href="thread.url" target="_blank" rel="noopener noreferrer">{{ thread.title }}</a>
+              </li>
+            </ul>
+          </template>
+
           <template v-if="event.photos.length">
             <h2>Bilder</h2>
             <div class="photos">
