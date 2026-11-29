@@ -92,6 +92,10 @@ export default Vue.extend({
         title: 'Sponsra!',
       },
       {
+        link: '/historiska-traffar',
+        title: 'Historiska träffar',
+      },
+      {
         link: '/about',
         title: 'Om Umedev',
       },

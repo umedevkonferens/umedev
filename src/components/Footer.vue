@@ -1,7 +1,7 @@
 <template>
   <v-footer padless>
     <div class="footer">
-      <div class="sponsorer">
+      <div class="sponsorer" v-if="!($route.meta && $route.meta.hideSponsors)">
         <h3>Tack till våra sponsorer!</h3>
         <div class="flex-container">
           <a

@@ -9,6 +9,8 @@ import Sponsring from '../views/Sponsring.vue';
 import PrivacyPolicy from '../views/PrivacyPolicy.vue';
 import Register from '../views/Register.vue';
 import EditRegister from '../views/EditRegister.vue';
+import HistoricEvents from '../views/HistoricEvents.vue';
+import HistoricEvent from '../views/HistoricEvent.vue';
 
 Vue.use(VueRouter);
 
@@ -54,6 +56,18 @@ const routes = [
     component: Register,
   },
   { path: '/anmalan/:id', name: 'edit-anmalan', component: EditRegister },
+  {
+    path: '/historiska-traffar',
+    name: 'historiska-traffar',
+    component: HistoricEvents,
+    meta: { hideSponsors: true },
+  },
+  {
+    path: '/historiska-traffar/:id',
+    name: 'historisk-traff',
+    component: HistoricEvent,
+    meta: { hideSponsors: true },
+  },
 ];
 
 const router = new VueRouter({
